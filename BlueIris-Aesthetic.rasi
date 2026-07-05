@@ -1,0 +1,115 @@
+/*******************************************************************************
+ * 01. GLOBAL APP LAUNCHER CONFIGURATION
+ *******************************************************************************/
+configuration {
+    modi:                       "drun";
+    show-icons:                 false;                          /* Strips icons out completely */
+    display-drun:               "";
+    drun-display-format:        "{name}";
+    font:                       "JetBrainsMono Nerd Font Mono 12";
+}
+
+/*******************************************************************************
+ * 02. SYSTEM PALETTE & GLOBAL VARIABLES 
+ *******************************************************************************/
+* {
+    /* Color Scheme Variables matching Waybar / Terminal */
+    bg:               rgba(25, 23, 36, 0.90);                   /* Translucent Midnight Dark */
+    bg-alt:           rgba(38, 35, 58, 0.65);                   /* Input Row Container Background */
+    fg:               #ebf0f5;                                  /* Primary White Text */
+    accent:           #33ccff;                                  /* Waybar Cyan Highlight */
+    muted:            #506275;                                  /* Subtle Divider Gray */
+    bg-dim:           rgba(10, 10, 15, 0.45);                   /* Requirement 3: Wallpaper Dim Tint */
+
+    /* Global Layout Overrides */
+    background-color: transparent;
+    text-color:       @fg;
+    margin:           0;
+    padding:          0;
+    spacing:          0;
+}
+
+/*******************************************************************************
+ * 03. MAIN CANVAS & OUTER SURFACE WINDOW
+ *******************************************************************************/
+window {
+    location:         north;                                    /* Position: Top Center */
+    anchor:           north;
+    y-offset:         20px;                                     /* Alignment drop below Waybar */
+    x-offset:         0px;
+    width:            400px;                                    /* Window Width Horizon box */
+
+    /* Aesthetics matching your Hyprland values */
+    border:           2px;                                      /* general.border_size */
+    border-color:     @accent;                                  /* Active window frame color */
+    border-radius:    10px;                                     /* decoration.rounding */
+    
+    /* Requirement 3: Applies background dimming directly under the launcher window frame */
+    background-color: @bg;
+}
+
+/*******************************************************************************
+ * 04. STRUCTURAL CONTENT CONTAINER
+ *******************************************************************************/
+mainbox {
+    /* Wraps everything inside a dark workspace background shield for screen dimming */
+    background-color: @bg-dim;
+    children:         [ inputbar, listview ];
+}
+
+/*******************************************************************************
+ * 05. TEXT SEARCH INPUT ENGINE AREA
+ *******************************************************************************/
+inputbar {
+    spacing:          8px;
+    padding:          12px 16px;
+    background-color: @bg-alt;
+    border:           0px 0px 1px 0px;                          /* Thin divider line below search */
+    border-color:     @muted;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color:       @accent;
+}
+
+entry {
+    placeholder:       "Search applications...";
+    placeholder-color: @muted;
+    text-color:        @fg;
+}
+
+/*******************************************************************************
+ * 06. APPLICATION ITEM MATRIX LIST VIEW
+ *******************************************************************************/
+listview {
+    padding:          8px 0px 0px 0px;
+    columns:          1;
+    scrollbar:        false;                                    /* Drops ugly scrollbar track */
+    dynamic:          true;
+
+    /* Requirement 1: Forces exactly 5.5 items worth of row space to be drawn. 
+     * This keeps the box small, while making the 6th item peek out halfway 
+     * at the bottom to prove there's more to scroll through! */
+    fixed-height:     true;
+    lines:            5; 
+}
+
+/*******************************************************************************
+ * 07. INTERACTIVE ENTRY LINE ROWS
+ *******************************************************************************/
+element {
+    padding:          8px 16px;
+    spacing:          0px;
+}
+
+element-text {
+    text-color:       inherit;
+    vertical-align:   0.5;
+}
+
+/* Active Highlight Tracking States */
+element selected.normal {
+    background-color: @accent;
+    text-color:       #191724;                                  /* High-contrast color inversion */
+}
