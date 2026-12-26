@@ -1,0 +1,203 @@
+# vim:fileencoding=utf-8:foldmethod=marker
+
+# : Manager {{{
+
+[mgr]
+cwd = { fg = "#f07a3c" }
+
+# Find
+find_keyword  = { fg = "#ee7867", bold = true, italic = true, underline = true }
+find_position = { fg = "#d99aa5", bg = "reset", bold = true, italic = true }
+
+# Marker
+marker_copied   = { fg = "#b0ae6c", bg = "#b0ae6c" }
+marker_cut      = { fg = "#e8b06a", bg = "#ee7867" }
+marker_marked   = { fg = "#f07a3c", bg = "#83b3ad" }
+marker_selected = { fg = "#e8b06a", bg = "#e8b06a" }
+
+# Count
+count_copied   = { fg = "#131a18", bg = "#b0ae6c" }
+count_cut      = { fg = "#131a18", bg = "#e8b06a" }
+count_selected = { fg = "#131a18", bg = "#f07a3c" }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "#302e2d" }
+
+# : }}}
+
+
+# : Tabs {{{
+
+[tabs]
+active   = { fg = "#302e2d", bg = "#f07a3c", bold = true }
+inactive = { fg = "#f07a3c", bg = "#302e2d" }
+
+# : }}}
+
+
+# : Mode {{{
+
+[mode]
+
+normal_main = { fg = "#302e2d", bg = "#f07a3c", bold = true }
+normal_alt  = { fg = "#f07a3c", bg = "#302e2d" }
+
+# Select mode
+select_main = { fg = "#302e2d", bg = "#b0ae6c", bold = true }
+select_alt  = { fg = "#f07a3c", bg = "#302e2d" }
+
+# Unset mode
+unset_main = { fg = "#302e2d", bg = "#d99aa5", bold = true }
+unset_alt  = { fg = "#f07a3c", bg = "#302e2d" }
+
+# : }}}
+
+
+# : Status bar {{{
+
+[status]
+overall = { fg = "#f07a3c" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Progress / Left-Side Layout Blocks
+progress_label  = { fg = "#302e2d", bold = true }
+progress_normal = { fg = "#f07a3c", bg = "#302e2d" }
+progress_error  = { fg = "#ee7867", bg = "#302e2d" }
+
+# Right-Side Information Layout Blocks (The missing lines!)
+position_normal = { fg = "#f07a3c", bg = "#302e2d" }
+position_select = { fg = "#e8b06a", bg = "#302e2d" }
+
+# Permissions
+perm_sep   = { fg = "#f07a3c" }
+perm_type  = { fg = "#b0ae6c" }
+perm_read  = { fg = "#e8b06a" }
+perm_write = { fg = "#ee7867" }
+perm_exec  = { fg = "#d99aa5" }
+
+# : }}}
+
+# : Pick {{{
+
+[pick]
+border = { fg = "#f07a3c" }
+active = { fg = "#d99aa5", bold = true }
+inactive = {}
+
+# : }}}
+
+
+# : Input {{{
+
+[input]
+border   = { fg = "#f07a3c" }
+title    = {}
+value    = {}
+selected = { reversed = true }
+
+# : }}}
+
+
+# : Completion {{{
+
+[cmp]
+border = { fg = "#f07a3c" }
+
+# : }}}
+
+
+# : Tasks {{{
+
+[tasks]
+border  = { fg = "#f07a3c" }
+title   = {}
+hovered = { fg = "#d99aa5", underline = true }
+
+# : }}}
+
+
+# : Which {{{
+
+[which]
+mask            = { bg = "#302e2d" }
+cand            = { fg = "#b0ae6c" }
+rest            = { fg = "#f3dcc8" }
+desc            = { fg = "#d99aa5" }
+separator       = "  "
+separator_style = { fg = "#8f847d" }
+
+# : }}}
+
+
+# : Help {{{
+
+[help]
+on      = { fg = "#b0ae6c" }
+run     = { fg = "#d99aa5" }
+hovered = { reversed = true, bold = true }
+footer  = { fg = "#131a18", bg = "#f3dcc8" }
+
+# : }}}
+
+
+# : Spotter {{{
+
+[spot]
+border   = { fg = "#f07a3c" }
+title    = { fg = "#f07a3c" }
+tbl_col  = { fg = "#b0ae6c" }
+tbl_cell = { fg = "#d99aa5", bg = "#302e2d" }
+
+# : }}}
+
+
+# : Notify {{{
+
+[notify]
+title_info  = { fg = "#b0ae6c" }
+title_warn  = { fg = "#ee7867" }
+title_error = { fg = "#e8b06a" }
+
+# : }}}
+
+
+# : File-specific styles {{{
+
+[filetype]
+
+rules = [
+	# Images
+	{ mime = "image/*", fg = "#e8b06a" },
+
+	# Media
+	{ mime = "video/*", fg = "#ee7867" },
+	{ mime = "audio/*", fg = "#ee7867" },
+
+	# Archives
+	{ mime = "application/zip",             fg = "#d99aa5" },
+	{ mime = "application/x-tar",           fg = "#d99aa5" },
+	{ mime = "application/x-bzip*",         fg = "#d99aa5" },
+	{ mime = "application/x-bzip2",         fg = "#d99aa5" },
+	{ mime = "application/x-7z-compressed", fg = "#d99aa5" },
+	{ mime = "application/x-rar",           fg = "#d99aa5" },
+	{ mime = "application/x-xz",            fg = "#d99aa5" },
+
+	# Documents
+	{ mime = "application/doc",        fg = "#b0ae6c" },
+	{ mime = "application/epub+zip",   fg = "#b0ae6c" },
+	{ mime = "application/pdf",        fg = "#b0ae6c" },
+	{ mime = "application/rtf",        fg = "#b0ae6c" },
+	{ mime = "application/vnd.*",      fg = "#b0ae6c" },
+
+  # Special files
+  { mime = "*", is = "orphan", fg = "#ff917f", bg = "#8f847d" },
+  { mime = "application/*exec*", fg = "#ee7867" },
+
+	# Fallback
+	{ url = "*", fg = "#f3dcc8" },
+	{ url = "*/", fg = "#f07a3c" },
+]
+
+# : }}}

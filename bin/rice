@@ -1,0 +1,177 @@
+#!/usr/bin/env bash
+# Switch between the desktop rices in ~/.config/rices
+#   rice            show the current rice and the available ones
+#   rice <name>     switch to a rice
+#   rice pick       choose on screen (Super+T): left/right for the rice, up/down for its transition
+#   rice next       switch to the next rice
+#   rice shot       save the current screen as this rice's preview
+#   rice desktop    start the current rice's bar and popups (Hyprland runs this at login)
+#   rice check      report files that one rice themes and another does not
+set -euo pipefail
+
+CFG=$HOME/.config
+RICES=$CFG/rices
+STATE=$RICES/.current
+SWITCHER=$HOME/.local/bin/rice-switcher
+LOGIN_CONF=/usr/share/sddm/themes/pixel-city/theme.conf.user
+
+names()   { local d; for d in "$RICES"/*/; do [[ -d $d/config ]] && basename "$d"; done; }
+current() { cat "$STATE" 2>/dev/null || true; }
+files()   { (cd "$RICES/$1/config" && find . \( -type f -o -type l \) -printf '%P\n' | sort); }
+
+link_files() {
+    local name=$1 old f src dst
+    old=$(current)
+    while read -r f; do
+        src=$RICES/$name/config/$f dst=$CFG/$f
+        mkdir -p "$(dirname "$dst")"
+        # An app replaced our link with a real file: keep its changes in the rice that was active.
+        if [[ -f $dst && ! -L $dst ]]; then
+            if [[ -n $old && -e $RICES/$old/config/$f ]]; then
+                cmp -s "$dst" "$RICES/$old/config/$f" || cat "$dst" > "$RICES/$old/config/$f"
+            else
+                mkdir -p "$RICES/.backup/$(dirname "$f")"
+                cp -p "$dst" "$RICES/.backup/$f"
+            fi
+        fi
+        ln -s "$src" "$dst.rice-tmp" && mv -fT "$dst.rice-tmp" "$dst"
+    done < <(files "$name")
+}
+
+wallpaper() { local w; w=$(sed -n 's/^ *path *= *//p' "$RICES/$1/config/hypr/hyprpaper.conf" | head -1); echo "${w/#\~/$HOME}"; }
+
+running() { pgrep -u "$UID" "$@" >/dev/null; }
+# Started by Hyprland, so it does not die with the terminal or picker that called us
+spawn() { hyprctl dispatch "hl.dsp.exec_cmd([[$1]])" >/dev/null; }
+
+# A rice either uses waybar, dunst and swayosd, or brings its own shell (DESKTOP="quickshell")
+start_desktop() {
+    local DESKTOP="waybar" shell n
+    # shellcheck source=/dev/null
+    source "$RICES/$1/rice.conf"
+    shell=$RICES/$1/shell
+    for n in "$RICES"/*/shell; do
+        [[ $DESKTOP == quickshell && $n == "$shell" ]] || pkill -u "$UID" -f "^quickshell -p $n\$" || true
+    done
+    if [[ $DESKTOP == quickshell ]]; then
+        pkill -u "$UID" -x waybar || true
+        pkill -u "$UID" -x swayosd-server || true
+        systemctl --user stop dunst.service 2>/dev/null || true   # frees the notification name
+        # The two settings cut its memory use from about 165 to 90 MB
+        running -f "^quickshell -p $shell\$" ||
+            spawn "env MALLOC_CONF=narenas:1,dirty_decay_ms:500 QSG_RENDER_LOOP=basic quickshell -p $shell"
+    else
+        running -x waybar || spawn waybar
+        running -x swayosd-server || spawn swayosd-server
+    fi
+}
+
+# Programs a rice cannot work without
+missing() {
+    local NEEDS="" n
+    # shellcheck source=/dev/null
+    source "$RICES/$1/rice.conf"
+    for n in $NEEDS; do command -v "$n" >/dev/null || printf '%s ' "$n"; done
+}
+
+reload_apps() {
+    local GTK_FONT="" KDE_SCHEME="" LOGIN="" wall
+    # shellcheck source=/dev/null
+    source "$RICES/$1/rice.conf"
+    [[ -n $GTK_FONT ]] && gsettings set org.gnome.desktop.interface font-name "$GTK_FONT"
+    # Dolphin keeps its own scheme setting and reads it when it starts
+    [[ -n $KDE_SCHEME ]] && kwriteconfig6 --file dolphinrc --group UiSettings --key ColorScheme "$KDE_SCHEME"
+    # The login screen reads this when it starts
+    [[ -n $LOGIN && -w $LOGIN_CONF ]] && printf '[General]\nscene=%s\n' "$LOGIN" > "$LOGIN_CONF"
+    hyprctl reload >/dev/null
+    wall=$(wallpaper "$1")
+    hyprctl -j monitors | jq -r '.[].name' | while read -r mon; do
+        hyprctl hyprpaper wallpaper "$mon,$wall,cover" >/dev/null || true
+    done
+    pkill -SIGUSR2 -x waybar || true
+    pkill -SIGUSR1 -x kitty || true
+    dunstctl reload 2>/dev/null || true
+    # swayosd reads its stylesheet only at startup
+    pkill -x swayosd-server && sleep 0.2
+    start_desktop "$1"
+}
+
+set_rice() {
+    [[ $1 != .* && -d $RICES/$1/config ]] || { echo "rice: no rice called '$1'. Available: $(names | paste -sd' ')" >&2; exit 1; }
+    local lacks; lacks=$(missing "$1")
+    if [[ -n $lacks ]]; then
+        echo "rice: $1 needs ${lacks% }. Install with: sudo pacman -Syu $lacks" >&2
+        notify-send -a Rice "$1 needs ${lacks% }" "Install with: sudo pacman -Syu $lacks" 2>/dev/null || true
+        exit 1
+    fi
+    link_files "$1"
+    echo "$1" > "$STATE"
+    reload_apps "$1"
+    echo "rice: now using $1"
+}
+
+# One line for rice-switcher, see the top of switcher.c for the fields
+describe() {
+    local TITLE=$1 FONT="monospace" ACCENT="#ffffff" ACCENT2="" INK="#000000" FOCUS=0.5 TRANSITION="widen" wall png
+    # shellcheck source=/dev/null
+    source "$RICES/$1/rice.conf"
+    wall=$(wallpaper "$1")
+    if [[ $wall != *.png ]]; then    # the switcher only reads PNG
+        png=$HOME/.cache/rice/$1.png
+        mkdir -p "${png%/*}"
+        [[ $png -nt $wall ]] || magick "$wall" -resize '2560x>' "$png"
+        wall=$png
+    fi
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s' "$1" "$TITLE" "$FONT" "$ACCENT" "${ACCENT2:-$ACCENT}" "$INK" \
+        "$FOCUS" "$TRANSITION" "$RICES/$1/preview.png" "$wall"
+}
+
+pick() {
+    local n status=0
+    local -a all rices=()
+    # Super+T again closes it
+    exec 9>"${XDG_RUNTIME_DIR:-/tmp}/rice-pick.lock"
+    flock -n 9 || { pkill -USR1 -x rice-switcher || pkill -x rofi || true; exit 0; }
+    pkill -x rofi || true
+    mapfile -t all < <(names)
+    for n in "${all[@]}"; do rices+=("$(describe "$n")"); done
+    "$SWITCHER" --current "$(current)" --transitions "$RICES/switcher/transitions" --apply "$0" "${rices[@]}" || status=$?
+    # 3: it could not start, 126/127: not built
+    case $status in 3|126|127) pick_plain "${all[@]}" ;; esac
+}
+
+pick_plain() {
+    local i n TITLE
+    i=$(for n in "$@"; do
+            TITLE=$n; source "$RICES/$n/rice.conf"
+            printf '%s\0icon\x1f%s\n' "$TITLE" "$RICES/$n/preview.png"
+        done | rofi -dmenu -i -no-custom -format i -show-icons -p 'Rice' -theme-str "
+            window { location: center; anchor: center; width: 1240px; height: 300px; x-offset: 0; y-offset: 0; border: 2px; }
+            mainbox { children: [ listview ]; padding: 16px; }
+            listview { columns: $#; lines: 1; spacing: 12px; padding: 0; fixed-height: true; }
+            element { orientation: vertical; padding: 14px; spacing: 10px; children: [ element-icon, element-text ]; }
+            element-icon { size: 360px 202px; padding: 0; background-color: transparent; horizontal-align: 0.5; }
+            element-text { padding: 0; horizontal-align: 0.5; }") || exit 0
+    [[ -n $i ]] && set_rice "${@:i+1:1}"
+}
+
+case ${1:-} in
+    '')    for n in $(names); do [[ $n == "$(current)" ]] && echo "* $n" || echo "  $n"; done ;;
+    pick)  pick ;;
+    apply) # used by rice-switcher: remember the transition, then switch
+           [[ ${3:-} =~ ^[A-Za-z0-9_-]+$ ]] && sed -i "s/^TRANSITION=.*/TRANSITION=\"$3\"/" "$RICES/$2/rice.conf"
+           set_rice "$2" ;;
+    next)  mapfile -t all < <(names); cur=$(current)
+           for i in "${!all[@]}"; do [[ ${all[$i]} == "$cur" ]] && set_rice "${all[$(( (i+1) % ${#all[@]} ))]}" && exit; done
+           set_rice "${all[0]}" ;;
+    desktop) start_desktop "$(current)" ;;
+    shot)  grim "$RICES/$(current)/preview.png" && echo "saved preview for $(current)" ;;
+    check) for a in $(names); do for b in $(names); do comm -23 <(files "$a") <(files "$b") | sed "s/^/$b is missing: /"; done; done | sort -u |
+               # a rice with its own shell does not use these
+               while read -r line; do
+                   n=${line%% *}
+                   grep -q '^DESKTOP="quickshell"' "$RICES/$n/rice.conf" && [[ $line == *": waybar/"* || $line == *": dunst/"* || $line == *": swayosd/"* ]] || echo "$line"
+               done ;;
+    -h|--help|help) sed -n '2,9s/^# \{0,1\}//p' "$0" ;;
+    *)     set_rice "$1" ;;
+esac

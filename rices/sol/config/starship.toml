@@ -1,0 +1,81 @@
+# Sol: the top of a typed frame, with the notes set into it. The folder is where you are, so it gets the amber. Git and tools stay in muted planet tints.
+palette = "sol"
+add_newline = true
+format = """
+[+--](line)$directory$git_branch$git_status$python$nodejs$golang$rust$docker_context$username$hostname[$fill](line)$cmd_duration[--+](line)
+$character"""
+
+[palettes.sol]
+amber = "#f2b04b"
+rust = "#e5786a"
+blue = "#8ea4bd"
+sage = "#a8b08a"
+muted = "#939393"
+line = "#5a5a5a"
+
+[directory]
+format = "[\\[ ](line)[$path]($style)[$read_only](rust)[ \\]](line)"
+style = "amber"
+read_only = " read only"
+truncation_length = 4
+truncate_to_repo = false
+
+[git_branch]
+symbol = ""
+format = "[--\\[ ](line)[$branch]($style)[ \\]](line)"
+style = "blue"
+
+[git_status]
+format = "([--\\[ ](line)[$all_status$ahead_behind]($style)[ \\]](line))"
+ahead = "^"
+behind = "v"
+diverged = "^v"
+renamed = "r"
+deleted = "x"
+stashed = "s"
+up_to_date = ""
+conflicted = "="
+style = "rust"
+
+[python]
+format = '[--\[ ](line)[py $version( \($virtualenv\))]($style)[ \]](line)'
+style = "sage"
+
+[nodejs]
+format = "[--\\[ ](line)[node $version]($style)[ \\]](line)"
+style = "sage"
+
+[golang]
+format = "[--\\[ ](line)[go $version]($style)[ \\]](line)"
+style = "sage"
+
+[rust]
+format = "[--\\[ ](line)[rust $version]($style)[ \\]](line)"
+style = "sage"
+
+[docker_context]
+format = "[--\\[ ](line)[docker $context]($style)[ \\]](line)"
+style = "blue"
+
+[cmd_duration]
+format = "[\\[ ](line)[$duration]($style)[ \\]](line)"
+style = "muted"
+
+[username]
+show_always = false
+format = "[$user]($style)"
+style_user = "muted"
+style_root = "bold rust"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style)"
+style = "muted"
+
+[character]
+success_symbol = "[>](amber)"
+error_symbol = "[x>](bold rust)"
+
+[fill]
+symbol = "-"
+style = "line"

@@ -1,0 +1,62 @@
+/* Kronii: the top edge is twelve o'clock, so the time hangs there. Gold is metal, blue is light. */
+@define-color night  #0b0d1a;
+@define-color raise  #1a2038;
+@define-color metal  #6f5a38;
+@define-color gold   #d8ab62;
+@define-color text   #ebe5da;
+@define-color muted  #9a9db5;
+@define-color lit    #33ccff;
+@define-color alarm  #f0718a;
+
+* {
+  font-family: 'JetBrainsMono Nerd Font';
+  font-size: 12px;
+  border-radius: 0;
+  min-height: 0;
+  min-width: 0;
+}
+/* a 32px strip; the clock plate hangs 10px below it, into the gap above the windows */
+window#waybar { color: @text; background: linear-gradient(to bottom, @night 31px, @metal 31px, @metal 32px, alpha(@night, 0) 32px); }
+.modules-left, .modules-right { margin-bottom: 11px; }
+.modules-left { margin-left: 8px; }
+.modules-right { margin-right: 4px; }
+.modules-center { background: @night; border: 1px solid @metal; border-top: none; border-radius: 0 0 12px 12px; padding: 0 12px; }
+
+#clock { font-family: 'Noto Serif Display'; font-weight: 600; font-size: 25px; padding: 0 14px 3px; }
+#custom-track-a, #custom-track-b { font-size: 9px; padding-bottom: 6px; }
+/* same width on both sides, so the time stays in the middle of the screen */
+#clock.day, #clock.date { font-family: 'JetBrainsMono Nerd Font'; font-weight: 400; font-size: 12px; color: @gold; min-width: 48px; padding: 0 0 4px; }
+#clock.day { margin-right: 12px; }
+#clock.date { margin-left: 12px; }
+
+#workspaces button {
+  padding: 0 9px; border: none; box-shadow: none; text-shadow: none;
+  background: radial-gradient(circle closest-side, alpha(@lit, 0), alpha(@lit, 0));
+  transition: background 200ms ease-out;
+}
+#workspaces button label { font-family: 'Noto Serif Display'; font-weight: 600; font-size: 15px; color: @gold; }
+#workspaces button.empty label { color: #8f7a55; }
+#workspaces button:hover { background: @raise; }
+#workspaces button.active { background: radial-gradient(circle closest-side, alpha(@lit, 0.34), alpha(@lit, 0)); }
+#workspaces button.active label { color: #c9f1ff; text-shadow: 0 0 4px @lit, 0 0 10px @lit; }
+#workspaces button.urgent { background: @alarm; }
+#workspaces button.urgent label { color: @night; }
+#window { color: @muted; padding: 0 14px; }
+
+#mpris, #tray, #bluetooth, #network, #pulseaudio, #backlight, #memory, #cpu, #battery { padding: 0 7px; }
+#mpris, #bluetooth, #network, #pulseaudio.input { font-size: 15px; }
+/* Icons are coloured by what they do: links cyan, sound violet, light gold, machine blue, battery green, power rose.
+   The ones with a number get their colour in config.jsonc, so the number stays ivory. */
+#mpris { color: @lit; }
+#bluetooth, #network { color: #4fcdf0; }
+#pulseaudio.input { color: #b79be6; }
+#bluetooth.off, #bluetooth.disabled, #network.disconnected, #pulseaudio.muted:not(.input), #pulseaudio.input.source-muted { color: @muted; }
+#battery.warning:not(.charging), #memory.critical, #cpu.critical { color: @alarm; }
+#battery.critical:not(.charging) { color: @night; background: @alarm; }
+#custom-power { font-size: 17px; color: @alarm; padding: 0 9px; }
+#custom-power:hover, #bluetooth:hover, #network:hover, #pulseaudio:hover, #memory:hover, #cpu:hover { background: @raise; }
+
+tooltip { background: @night; border: 1px solid @metal; border-radius: 10px; }
+tooltip label { color: @text; padding: 4px; }
+menu, menu menuitem, menu menuitem * { color: @text; }
+menu menuitem:hover, menu menuitem:hover * { color: @night; }

@@ -1,0 +1,16 @@
+/* menus (tray, right-click) */
+menu, .menu, .context-menu {
+    background-color: #0b0d1a;
+    border: 1px solid #6f5a38;
+    border-radius: 10px;
+    padding: 6px;
+}
+menu menuitem { padding: 5px 10px; border-radius: 6px; }
+menu menuitem, menu menuitem * { color: #ebe5da; }
+menu menuitem:hover { background-color: #33ccff; }
+menu menuitem:hover, menu menuitem:hover * { color: #0b0d1a; }
+menu menuitem:disabled, menu menuitem:disabled * { color: #7c82a3; }
+menu separator { background-color: #2c3556; margin: 4px 6px; }
+
+/* Apps leave their corners square and Hyprland rounds them, so they always meet the window border */
+decoration, window, window > .titlebar, headerbar, dialog, messagedialog { border-radius: 0; }

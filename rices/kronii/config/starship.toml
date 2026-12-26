@@ -1,0 +1,72 @@
+# Kronii: gold frame, blue for where you are now
+palette = "kronii"
+add_newline = true
+format = """
+[╭╴](metal)$directory$git_branch$git_status$python$nodejs$golang$rust$docker_context$fill$cmd_duration$username$hostname
+[╰╴](metal)$character"""
+
+[palettes.kronii]
+lit = "#33ccff"
+gold = "#d8ab62"
+metal = "#8d6e51"
+blue = "#6ea4f0"
+rose = "#f0718a"
+muted = "#9a9db5"
+
+[directory]
+format = "[$path]($style)[$read_only](rose) "
+style = "bold lit"
+read_only = " read only"
+truncation_length = 4
+truncate_to_repo = false
+
+[git_branch]
+symbol = ""
+format = "[on](muted) [$symbol$branch]($style) "
+style = "gold"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "rose"
+
+[python]
+format = '[py $version( \($virtualenv\))]($style) '
+style = "gold"
+
+[nodejs]
+format = "[node $version]($style) "
+style = "blue"
+
+[golang]
+format = "[go $version]($style) "
+style = "gold"
+
+[rust]
+format = "[rust $version]($style) "
+style = "rose"
+
+[docker_context]
+format = "[docker $context]($style) "
+style = "gold"
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "gold"
+
+[username]
+show_always = false
+format = "[$user]($style)"
+style_user = "muted"
+style_root = "bold rose"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style)"
+style = "gold"
+
+[character]
+success_symbol = "[❯](lit)"
+error_symbol = "[❯](bold rose)"
+
+[fill]
+symbol = " "

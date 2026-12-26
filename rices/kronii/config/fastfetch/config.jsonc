@@ -1,0 +1,36 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": { "type": "auto", "color": { "1": "bright_cyan", "2": "blue" }, "padding": { "right": 4 } },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "yellow", "title": "bright_cyan" },
+    "key": { "width": 9 },
+    "percent": { "type": ["num"], "ndigits": 0 },
+    "bar": {
+      "char": { "elapsed": "■", "total": "·" },
+      "border": { "left": "", "right": "" },
+      "color": { "elapsed": "yellow", "total": "bright_black" },
+      "width": 10
+    }
+  },
+  "modules": [
+    "title",
+    "break",
+    { "type": "os", "key": "os", "format": "{3}" },
+    { "type": "kernel", "key": "kernel", "format": "{2}" },
+    { "type": "packages", "key": "pkgs" },
+    { "type": "shell", "key": "shell" },
+    { "type": "wm", "key": "wm" },
+    { "type": "uptime", "key": "up" },
+    "break",
+    { "type": "cpu", "key": "cpu", "format": "{1}" },
+    { "type": "gpu", "key": "gpu", "format": "{2}" },
+    { "type": "localip", "key": "ip", "defaultRouteOnly": true },
+    "break",
+    { "type": "memory", "key": "ram", "percent": { "type": 3 } , "format": "{4} {1}" },
+    { "type": "disk", "key": "arch", "folders": "/", "format": "{13} {1} of {2}", "percent": { "type": 3 } },
+    { "type": "battery", "key": "battery", "format": "{capacity-bar} {capacity}, {cycle-count} cycles" , "percent": { "type": 3 } },
+    "break",
+    { "type": "colors", "key": " ", "symbol": "block", "block": { "width": 3 } }
+  ]
+}

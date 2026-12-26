@@ -1,0 +1,35 @@
+/* Kronii: the launcher drops out of the clock. A hand points at the app you are on. */
+configuration {
+    modi: "drun";
+    terminal: "kitty";
+    show-icons: true;
+    icon-theme: "breeze-dark";
+    run,drun { fallback-icon: "window"; }
+    display-drun: "";
+    drun-display-format: "{name}";
+    font: "JetBrainsMono Nerd Font 11";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+@theme "/dev/null"
+* {
+    night: #0b0d1a; raise: #1a2038; metal: #6f5a38; gold: #d8ab62; text: #ebe5da; muted: #9a9db5; lit: #33ccff;
+    background-color: transparent; text-color: @text; margin: 0; padding: 0; spacing: 0; border-radius: 0;
+}
+window { location: north; anchor: north; width: 538px; background-color: @night; border: 0 1px 1px 1px; border-color: @metal; border-radius: 0 0 12px 12px; }
+mainbox { padding: 0 8px 8px 8px; children: [ inputbar, message, listview ]; }
+inputbar { children: [ entry ]; }
+/* rofi reads two strings on one line as one, so these stay on their own lines */
+entry {
+    font: "Noto Serif SemiBold 15";
+    placeholder: "Find an app";
+    placeholder-color: @muted; cursor-color: @lit; padding: 14px 14px 12px 14px;
+}
+message { padding: 10px 14px; }
+listview { columns: 1; lines: 9; dynamic: true; fixed-height: false; scrollbar: false; }
+element { border-radius: 8px; children: [ element-icon, element-text ]; }
+element-icon { size: 24px; padding: 10px 14px; }
+element-text { padding: 0 130px 0 0; vertical-align: 0.5; text-color: inherit; highlight: none; }
+element selected { background-color: @raise; text-color: @lit; background-image: url("~/.config/rices/kronii/assets/row.svg", width); }
+error-message { padding: 16px; background-color: @night; }

@@ -1,0 +1,6 @@
+window#osd { background: #131a18; border: 2px solid #4b494b; border-radius: 0; padding: 8px 16px; }
+image, label { color: #f3dcc8; }
+image { margin-right: 10px; }
+progressbar { background: transparent; border-radius: 0; }
+trough { min-height: 8px; min-width: 160px; background: #302e2d; border-radius: 0; }
+progress { min-height: 8px; background: #f07a3c; border-radius: 0; }

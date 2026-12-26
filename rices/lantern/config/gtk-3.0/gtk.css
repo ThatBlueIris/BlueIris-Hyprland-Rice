@@ -1,0 +1,16 @@
+/* menus (tray, right-click) */
+menu, .menu, .context-menu {
+    background-color: #131a18;
+    border: 2px solid #4b494b;
+    border-radius: 0;
+    padding: 4px;
+}
+menu menuitem { padding: 5px 10px; border-radius: 0; }
+menu menuitem, menu menuitem * { color: #f3dcc8; }
+menu menuitem:hover { background-color: #f07a3c; }
+menu menuitem:hover, menu menuitem:hover * { color: #131a18; }
+menu menuitem:disabled, menu menuitem:disabled * { color: #8f847d; }
+menu separator { background-color: #4b494b; margin: 4px 6px; }
+
+/* Square off the corners apps draw themselves, so they meet the window border */
+decoration, window, window > .titlebar, headerbar, dialog, messagedialog { border-radius: 0; }

@@ -1,0 +1,33 @@
+[global]
+    font = DepartureMono Nerd Font 10
+    origin = top-right
+    offset = (12, 12)
+    width = 340
+    padding = 12
+    horizontal_padding = 14
+    frame_width = 2
+    corner_radius = 0
+    gap_size = 8
+    separator_height = 0
+    max_icon_size = 40
+    highlight = "#f07a3c"
+    progress_bar_corner_radius = 0
+    format = "%s\n%b"
+
+[urgency_low]
+    background = "#131a18"
+    foreground = "#a3958c"
+    frame_color = "#4b494b"
+    timeout = 4
+
+[urgency_normal]
+    background = "#131a18"
+    foreground = "#f3dcc8"
+    frame_color = "#8f847d"
+    timeout = 6
+
+[urgency_critical]
+    background = "#f0594a"
+    foreground = "#131a18"
+    frame_color = "#0c1611"
+    timeout = 0

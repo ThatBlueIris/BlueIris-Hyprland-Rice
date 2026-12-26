@@ -1,0 +1,94 @@
+{
+  "reload_style_on_change": true,
+  "layer": "top",
+  "position": "top",
+  "height": 42,
+  "margin-bottom": -10,   // windows and menus start under the strip, not under the clock plate
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock#day", "custom/track-a", "clock", "custom/track-b", "clock#date"],
+  "modules-right": ["mpris", "tray", "bluetooth", "network", "pulseaudio", "pulseaudio#input", "backlight", "memory", "cpu", "battery", "custom/power"],
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": { "1": "I", "2": "II", "3": "III", "4": "IV", "5": "V", "6": "VI", "7": "VII", "8": "VIII", "9": "IX", "10": "X" },
+    "persistent-workspaces": { "*": [1, 2, 3, 4, 5, 6] }
+  },
+  "hyprland/window": { "format": "{title}", "max-length": 46, "separate-outputs": true },
+
+  // The hour so far on the left, the rest of it on the right
+  "custom/track-a": { "exec": "~/.config/rices/kronii/assets/track.sh 0", "tooltip": false },
+  "custom/track-b": { "exec": "~/.config/rices/kronii/assets/track.sh 30", "tooltip": false },
+  "clock": { "format": "{:%H:%M}", "tooltip-format": "{:%A %d %B %Y}" },
+  // Day and date sit either side of the dial, like the windows on a watch
+  "clock#day": {
+    "format": "{:%a}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "months": "<span color='#ebe5da'>{}</span>",
+        "weekdays": "<span color='#d8ab62'>{}</span>",
+        "today": "<span color='#0b0d1a' background='#33ccff'>{}</span>"
+      }
+    }
+  },
+  "clock#date": {
+    "format": "{:%d %b}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "months": "<span color='#ebe5da'>{}</span>",
+        "weekdays": "<span color='#d8ab62'>{}</span>",
+        "today": "<span color='#0b0d1a' background='#33ccff'>{}</span>"
+      }
+    }
+  },
+
+  "mpris": {
+    "format": "󰎈", "format-paused": "󰏤",
+    "tooltip-format": "{artist} - {title}\n{status}",
+    "ignored-players": ["firefox", "chromium", "brave"]
+  },
+  "tray": { "icon-size": 14, "spacing": 10 },
+  "bluetooth": {
+    "on-click": "kitty -e bluetui",
+    "format": "󰂯", "format-disabled": "󰂲", "format-off": "󰂲", "format-connected": "󰂱",
+    "tooltip-format": "Bluetooth: {num_connections} connected"
+  },
+  "network": {
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "format-wifi": "{icon}", "format-ethernet": "󰀂", "format-disconnected": "󰖪",
+    "tooltip-format-wifi": "{essid} ({frequency} GHz)\ndown {bandwidthDownBytes}\nup {bandwidthUpBytes}",
+    "tooltip-format-ethernet": "down {bandwidthDownBytes}\nup {bandwidthUpBytes}",
+    "tooltip-format-disconnected": "Not connected",
+    "interval": 3
+  },
+  "pulseaudio": {
+    "on-click": "kitty -e wiremix",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "format": "<span size='11pt' color='#b79be6'>{icon}</span> {volume}", "format-muted": "<span size='11pt'>󰝟</span> off",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+    "max-volume": 100,
+    "tooltip-format": "{desc}: {volume}%"
+  },
+  "pulseaudio#input": {
+    "on-click": "kitty -e wiremix",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "format": "{format_source}", "format-source": "󰍬", "format-source-muted": "󰍭",
+    "tooltip-format": "Microphone: {source_volume}%",
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ 1%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 1%-"
+  },
+  "backlight": { "format": "<span size='11pt' color='#f0c983'>󰃠</span> {percent}", "tooltip-format": "Brightness {percent}%" },
+  "memory": { "on-click": "kitty -e btop", "interval": 5, "format": "<span size='11pt' color='#6ea4f0'>󰘚</span> {percentage}", "format-critical": "<span size='11pt'>󰘚</span> {percentage}", "tooltip-format": "Memory {used:0.1f} / {total:0.1f} GiB", "states": { "critical": 90 } },
+  "cpu": { "on-click": "kitty -e btop", "interval": 5, "format": "<span size='11pt' color='#6ea4f0'>󰍛</span> {usage}", "format-critical": "<span size='11pt'>󰍛</span> {usage}", "states": { "critical": 90 } },
+  "battery": {
+    "interval": 10,
+    "format": "<span size='11pt' color='#8fc7a0'>{icon}</span> {capacity}", "format-warning": "<span size='11pt'>{icon}</span> {capacity}", "format-critical": "<span size='11pt'>{icon}</span> {capacity}", "format-charging": "<span size='11pt' color='#8fc7a0'>󰂄</span> {capacity}", "format-plugged": "<span size='11pt' color='#8fc7a0'>󰚥</span> {capacity}", "format-full": "<span size='11pt' color='#8fc7a0'>󰂄</span> full",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format": "{timeTo}",
+    "states": { "warning": 20, "critical": 10 }
+  },
+  "custom/power": { "format": "󰐥", "on-click": "~/.config/rofi/power-menu.sh", "tooltip": false }
+}

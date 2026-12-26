@@ -1,0 +1,3 @@
+/* Square off the corners apps draw themselves, so they meet the window border */
+:root { --window-radius: 0px; }
+window, window.csd, window.dialog, window.messagedialog, headerbar { border-radius: 0; }

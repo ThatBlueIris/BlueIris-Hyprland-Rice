@@ -1,0 +1,3 @@
+/* Apps leave their corners square and Hyprland rounds them, so they always meet the window border */
+:root { --window-radius: 0px; }
+window, window.csd, window.dialog, window.messagedialog, headerbar { border-radius: 0; }

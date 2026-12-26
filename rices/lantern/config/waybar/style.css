@@ -1,0 +1,48 @@
+/* Lantern: one solid sign board on the left edge. Only the current workspace is lit, like a paper lantern. */
+@define-color night  #131a18;
+@define-color line   #4b494b;
+@define-color text   #f3dcc8;
+@define-color muted  #a3958c;
+@define-color lit    #f07a3c;
+@define-color dusk   #8f9ccb;
+@define-color alarm  #f0594a;
+
+* {
+  font-family: 'DepartureMono Nerd Font', 'DotGothic16';
+  font-size: 11px;
+  border-radius: 0;
+  min-height: 0;
+  min-width: 0;
+}
+window#waybar { background: @night; color: @text; border-right: 2px solid @line; }
+
+#workspaces button {
+  padding: 6px 0; border: none; box-shadow: none; text-shadow: none;
+  background: radial-gradient(circle closest-side, alpha(@lit, 0), alpha(@lit, 0));
+  transition: background 200ms ease-out;
+}
+#workspaces button label { font-family: 'DotGothic16'; font-size: 20px; color: @text; }
+#workspaces button.empty label { color: #8f847d; }
+#workspaces button:hover { background: #302e2d; }
+#workspaces button.active { background: radial-gradient(circle closest-side, alpha(@lit, 0.42), alpha(@lit, 0)); }
+#workspaces button.active label { color: #ffd9bd; text-shadow: 0 0 4px @lit, 0 0 10px @lit; }
+#workspaces button.urgent { background: @alarm; }
+#workspaces button.urgent label { color: @night; }
+
+#clock, #mpris, #bluetooth, #network, #pulseaudio, #backlight, #memory, #cpu, #battery, #custom-power { min-width: 46px; }
+#clock { font-size: 22px; padding: 0; }
+#clock.date { font-size: 11px; color: @muted; padding-top: 8px; }
+
+#mpris, #tray, #bluetooth, #network, #pulseaudio, #backlight, #memory, #cpu, #battery { padding: 5px 0; }
+#mpris, #bluetooth, #network, #pulseaudio.input { font-size: 16px; }
+#mpris, #network, #bluetooth.connected { color: @dusk; }
+#bluetooth.off, #bluetooth.disabled, #network.disconnected, #pulseaudio.muted:not(.input), #pulseaudio.input.source-muted { color: @muted; }
+#battery.warning:not(.charging), #memory.critical, #cpu.critical { color: @alarm; }
+#battery.critical:not(.charging) { color: @night; background: @alarm; }
+#custom-power { font-size: 20px; padding: 8px 0; margin-top: 5px; border-top: 2px solid @line; }
+#custom-power:hover, #clock:hover, #bluetooth:hover, #network:hover, #pulseaudio:hover, #memory:hover, #cpu:hover { background: #302e2d; }
+
+tooltip { background: @night; border: 2px solid @line; }
+tooltip label { color: @text; padding: 4px; }
+menu, menu menuitem, menu menuitem * { color: @text; }
+menu menuitem:hover, menu menuitem:hover * { color: @night; }

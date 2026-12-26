@@ -1,0 +1,72 @@
+palette = "lantern"
+add_newline = true
+format = """
+$directory$git_branch$git_status$python$nodejs$golang$rust$docker_context$fill$cmd_duration$username$hostname
+$character"""
+
+[palettes.lantern]
+orange = "#f07a3c"
+coral = "#ee7867"
+dusk = "#8f9ccb"
+moss = "#b0ae6c"
+gold = "#e8b06a"
+muted = "#a3958c"
+night = "#131a18"
+
+[directory]
+format = "[ $path ]($style)[$read_only](coral) "
+style = "fg:night bg:orange"
+read_only = " ro"
+truncation_length = 4
+truncate_to_repo = false
+
+[git_branch]
+symbol = ""
+format = "[on](muted) [$symbol$branch]($style) "
+style = "dusk"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "coral"
+
+[python]
+format = '[py $version( \($virtualenv\))]($style) '
+style = "gold"
+
+[nodejs]
+format = "[node $version]($style) "
+style = "moss"
+
+[golang]
+format = "[go $version]($style) "
+style = "dusk"
+
+[rust]
+format = "[rust $version]($style) "
+style = "coral"
+
+[docker_context]
+format = "[docker $context]($style) "
+style = "dusk"
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "gold"
+
+[username]
+show_always = false
+format = "[$user]($style)"
+style_user = "muted"
+style_root = "bold coral"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style)"
+style = "gold"
+
+[character]
+success_symbol = "[>](orange)"
+error_symbol = "[x](bold coral)"
+
+[fill]
+symbol = " "
